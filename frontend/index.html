@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>QuDebug — Quantum Circuit Debugger</title>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<h2>QuDebug — Quantum Circuit Debugger</h2>
+
+<div class="panel">
+
+    <div class="section">
+        <label>Number of Qubits:</label>
+        <input type="number" id="n-qubits" min="1" max="5" value="2">
+        <button id="set-qubits">Set</button>
+    </div>
+
+    <div class="section">
+        <h3>Add Gate</h3>
+
+        <label>Gate:</label>
+        <select id="gate-type">
+            <option value="h">H</option>
+            <option value="x">X</option>
+            <option value="y">Y</option>
+            <option value="z">Z</option>
+            <option value="rx">Rx</option>
+            <option value="ry">Ry</option>
+            <option value="rz">Rz</option>
+            <option value="cx">CX</option>
+        </select>
+
+        <label>Target:</label>
+        <input type="number" id="target" min="0" value="0">
+
+        <label>Control (CX only):</label>
+        <input type="number" id="control" min="0" value="0">
+
+        <label>Angle (rad):</label>
+        <input type="number" id="angle" step="0.1" value="3.14">
+
+        <button id="add-gate">Add Gate</button>
+    </div>
+
+    <div class="section">
+        <h3>Gate Timeline</h3>
+        <ol id="gate-list"></ol>
+        <button id="clear-circuit">Clear Circuit</button>
+    </div>
+
+    <label>Execution Mode:</label>
+    <select id="execution-mode">
+        <option value="statevector">Statevector</option>
+        <option value="shots">Shot-based</option>
+    </select>
+
+    <div class="section">
+        <label>Step:</label>
+        <input type="range" id="step" min="-1" max="-1" value="-1">
+        <span id="step-value">-1</span>
+    </div>
+
+</div>
+
+<div id="bloch-grid"></div>
+
+<script src="bloch.js"></script>
+</body>
+</html>
